@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DANNA Online RD — Vestidos de Gala y Moda Femenina en Santo Domingo</title>
+<meta name="description" content="Boutique de moda femenina premium en Santo Domingo, República Dominicana. Vestidos de gala, cocktail y ocasiones especiales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#ffffff;
+  --surface:#f7f5f3;
+  --carbon:#18181b;
+  --zinc:#71717a;
+  --ash:#a1a1aa;
+  --mist:#e4e4e7;
+  --fog:#f4f4f5;
+  --white:#ffffff;
+  --wine:#8B1A4A;
+  --wine-soft:#FDF2F6;
+  --wine-hover:#6E1038;
+  --wine-light:#C4507A;
+  --gold:#C9A96E;
+  --gold-light:#E8D5A8;
+  --green:#25D366;
+  --sans:'Inter Tight',system-ui,-apple-system,sans-serif;
+  --serif:'Playfair Display',Georgia,serif;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--sans);color:var(--carbon);background:var(--bg);line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+button{border:none;background:none;cursor:pointer;font-family:inherit}
+
+/* ========== NAV ========== */
+.nav{position:fixed;top:24px;left:24px;right:24px;z-index:1000;display:flex;align-items:center;justify-content:space-between;gap:32px;padding:0;background:transparent;border:none;transform:none}
+.nav-logo{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--white);letter-spacing:.05em;white-space:nowrap}
+.nav-logo span{color:var(--gold)}
+.nav.scrolled .nav-logo{color:var(--carbon);text-shadow:0 0 2px var(--white),0 0 6px rgba(255,255,255,.9)}
+.nav.scrolled .nav-toggle span{background:var(--carbon);box-shadow:0 0 2px var(--white),0 0 6px rgba(255,255,255,.9)}
+.nav-actions{display:flex;align-items:center;gap:14px}
+.nav-cart{position:relative;display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;color:var(--white);filter:drop-shadow(0 0 4px rgba(24,24,27,.55))}
+.nav-cart[hidden]{display:none}
+.nav-cart svg{width:24px;height:24px;fill:currentColor}
+.nav-cart-count{position:absolute;top:-2px;right:-3px;display:flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;border:2px solid var(--carbon);border-radius:9999px;background:var(--gold);color:var(--carbon);font-size:10px;font-weight:700;line-height:1}
+.nav.scrolled .nav-cart{color:var(--carbon);filter:drop-shadow(0 0 4px rgba(255,255,255,.85))}
+.nav.scrolled .nav-cart-count{border-color:var(--white)}
+.nav-links{display:none}
+.nav-links a{font-size:13px;font-weight:400;color:rgba(255,255,255,.65);letter-spacing:-.01em;transition:color .3s}
+.nav-links a:hover{color:var(--white)}
+.nav-wa{display:none}
+
+/* Mobile menu */
+.nav-toggle{display:flex;width:28px;height:20px;flex-direction:column;justify-content:space-between;cursor:pointer;padding:2px 0}
+.nav-toggle span{display:block;width:100%;height:2px;background:var(--white);border-radius:2px;transition:transform .3s,opacity .3s}
+
+/* ========== HERO ========== */
+.hero{min-height:100vh;background:var(--carbon);display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;overflow:hidden;padding:120px 24px 60px}
+.hero::before{content:'';position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(24,24,27,.82) 0%,rgba(24,24,27,.18) 28%,rgba(24,24,27,.12) 72%,rgba(24,24,27,.82) 100%),linear-gradient(0deg,rgba(24,24,27,.72) 0%,transparent 38%,rgba(24,24,27,.38) 100%),radial-gradient(ellipse at 50% 30%,rgba(139,26,74,.12) 0%,transparent 70%);pointer-events:none}
+.hero-brand{display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vw,48px);width:100%;max-width:1200px;position:relative;z-index:4}
+.hero-text{font-family:var(--serif);font-size:clamp(48px,10vw,120px);font-weight:600;color:var(--white);line-height:.95;letter-spacing:-.03em}
+.hero-text.left{text-align:right}
+.hero-text.right{text-align:left}
+.hero-img-wrap{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;z-index:1}
+.hero-img-wrap img{width:100%;height:100%;object-fit:cover;object-position:center 34%;filter:saturate(.88) contrast(1.05)}
+.hero-img-wrap::after{content:'';position:absolute;inset:0;background:rgba(24,24,27,.08);pointer-events:none}
+.hero-sub{position:absolute;bottom:40px;left:0;right:0;display:flex;justify-content:space-between;padding:0 48px;align-items:flex-end;z-index:4}
+.hero-sub-left{max-width:400px}
+.hero-sub-left p{font-size:14px;color:rgba(255,255,255,.5);line-height:1.6;letter-spacing:-.01em}
+.hero-sub-left p strong{color:var(--gold);font-weight:500}
+.hero-sub-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.hero-sub-right span{font-size:12px;color:rgba(255,255,255,.35);letter-spacing:.08em;text-transform:uppercase}
+.hero-sub-right .arrow{font-size:24px;color:rgba(255,255,255,.35);animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* Status dot */
+.status{display:flex;align-items:center;gap:8px;position:absolute;top:40px;right:48px;z-index:4}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse-dot 2s infinite}
+@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.4}}
+.status span{font-size:12px;color:rgba(255,255,255,.45);letter-spacing:-.01em}
+
+/* ===== HERO ANIMATIONS ===== */
+.hero-text .letter{display:inline-block;opacity:0;transform:translateY(50px) rotateX(-40deg);animation:letterReveal .9s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes letterReveal{to{opacity:1;transform:translateY(0) rotateX(0)}}
+
+.hero-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-55%);width:clamp(260px,38vw,480px);height:clamp(300px,42vw,560px);border-radius:50%;background:radial-gradient(ellipse,rgba(139,26,74,.35) 0%,rgba(201,169,110,.15) 40%,transparent 70%);animation:auraGlow 4s ease-in-out infinite;pointer-events:none;z-index:1;filter:blur(30px)}
+@keyframes auraGlow{0%,100%{transform:translate(-50%,-55%) scale(1);opacity:.6}50%{transform:translate(-50%,-55%) scale(1.12);opacity:1}}
+
+.hero-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.particle{position:absolute;border-radius:50%;opacity:0;animation:particleFloat linear infinite}
+@keyframes particleFloat{
+  0%{transform:translateY(0) scale(0);opacity:0}
+  10%{opacity:.6;transform:translateY(-8vh) scale(1)}
+  85%{opacity:.2}
+  100%{transform:translateY(-100vh) scale(0);opacity:0}
+}
+
+.hero-shimmer{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.hero-shimmer::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(201,169,110,.06),transparent);animation:shimmerSlide 6s ease-in-out infinite 2s}
+@keyframes shimmerSlide{0%,100%{left:-100%}50%{left:140%}}
+
+/* ========== MARQUEE ========== */
+.marquee{background:var(--wine);padding:16px 0;overflow:hidden;white-space:nowrap}
+.marquee-track{display:flex;animation:marquee-scroll 25s linear infinite}
+.marquee-track span{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--white);letter-spacing:.06em;text-transform:uppercase;padding:0 40px;flex-shrink:0}
+.marquee-track span::before{content:'◆';margin-right:40px;opacity:.5;font-size:10px;vertical-align:middle}
+@keyframes marquee-scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ========== SECTIONS ========== */
+.section{padding:clamp(60px,8vw,120px) clamp(20px,5vw,48px)}
+.section-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--mist)}
+.section-label{font-size:13px;color:var(--wine);font-weight:500;letter-spacing:-.01em}
+.section-label-right{font-size:13px;color:var(--zinc);letter-spacing:-.01em}
+.section-title{font-family:var(--serif);font-size:clamp(32px,5vw,56px);font-weight:400;line-height:1.05;letter-spacing:-.025em;color:var(--carbon);max-width:800px;margin-bottom:32px}
+.section-title em{font-style:italic;color:var(--wine)}
+
+/* ========== ABOUT ========== */
+.about{background:var(--surface)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;margin-top:48px}
+.about-text{font-size:17px;color:var(--zinc);line-height:1.75;letter-spacing:-.01em}
+.about-text strong{color:var(--carbon);font-weight:500}
+
+/* Values */
+.values{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--mist);margin-top:64px;border-radius:12px;overflow:hidden}
+.value-card{background:var(--white);padding:32px 24px}
+.value-num{font-size:13px;color:var(--wine);font-weight:500;margin-bottom:12px}
+.value-title{font-size:15px;font-weight:600;color:var(--carbon);letter-spacing:-.02em;margin-bottom:8px;text-transform:uppercase}
+.value-desc{font-size:13px;color:var(--zinc);line-height:1.6}
+
+/* ========== STATS ========== */
+.stats{background:var(--carbon);padding:clamp(60px,8vw,100px) clamp(20px,5vw,48px)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.08)}
+.stat{background:var(--carbon);padding:40px 24px;text-align:center}
+.stat-num{font-family:var(--serif);font-size:clamp(36px,5vw,64px);font-weight:600;color:var(--white);line-height:1}
+.stat-num span{color:var(--wine-light);font-size:.6em}
+.stat-label{font-size:13px;color:rgba(255,255,255,.4);margin-top:8px;letter-spacing:-.01em}
+
+/* ========== COLLECTION / SHOWCASE ========== */
+.showcase{background:var(--carbon);padding:clamp(40px,6vw,80px) 0}
+.showcase .section-header{padding:0 clamp(20px,5vw,48px);border-bottom-color:rgba(255,255,255,.1)}
+.showcase .section-label{color:var(--wine-light)}
+.showcase .section-label-right{color:rgba(255,255,255,.4)}
+.showcase-title{font-family:var(--serif);font-size:clamp(28px,4vw,48px);font-weight:400;color:var(--white);letter-spacing:-.025em;padding:0 clamp(20px,5vw,48px);margin:32px 0}
+.showcase-scroll{display:flex;gap:20px;overflow-x:auto;padding:0 clamp(20px,5vw,48px) 40px;scroll-snap-type:x mandatory;-ms-overflow-style:none;scrollbar-width:none}
+.showcase-scroll::-webkit-scrollbar{display:none}
+.showcase-card{flex:0 0 300px;scroll-snap-align:start;position:relative;border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .3s}
+.showcase-card:hover{transform:translateY(-4px)}
+.showcase-card img{width:100%;height:420px;object-fit:cover}
+.showcase-card-info{position:absolute;bottom:0;left:0;right:0;padding:20px;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+.showcase-card-num{font-size:12px;color:var(--wine-light);font-weight:500}
+.showcase-card-name{font-size:15px;color:var(--white);font-weight:500;margin-top:4px;letter-spacing:-.01em}
+.showcase-card-tag{font-size:12px;color:rgba(255,255,255,.5);margin-top:2px}
+.showcase-cta{flex:0 0 260px;scroll-snap-align:start;background:var(--wine);border-radius:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px;text-align:center;min-height:420px}
+.showcase-cta-text{font-size:14px;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.06em}
+.showcase-cta-num{font-family:var(--serif);font-size:72px;font-weight:600;color:var(--white);line-height:1;margin:8px 0}
+.showcase-cta-label{font-size:14px;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.06em}
+.showcase-cta-arrow{font-size:24px;color:var(--white);margin-top:16px}
+
+/* ========== CATALOG ========== */
+.catalog{background:var(--white)}
+.catalog-filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px}
+.filter-pill{padding:10px 22px;border-radius:9999px;font-size:13px;font-weight:500;border:1px solid var(--mist);color:var(--zinc);background:var(--white);cursor:pointer;transition:all .3s;letter-spacing:-.01em}
+.filter-pill:hover,.filter-pill.active{background:var(--carbon);color:var(--white);border-color:var(--carbon)}
+.catalog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+.product-card{position:relative;border-radius:16px;overflow:hidden;background:var(--fog);cursor:pointer;transition:transform .3s,box-shadow .3s}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.08)}
+.product-card img{width:100%;height:380px;object-fit:cover;transition:transform .4s}
+.product-card:hover img{transform:scale(1.03)}
+.product-badge{position:absolute;top:16px;left:16px;background:var(--wine);color:var(--white);font-size:11px;font-weight:600;padding:6px 14px;border-radius:9999px;letter-spacing:.03em;text-transform:uppercase}
+.product-badge.new{background:var(--carbon)}
+.product-info{padding:20px}
+.product-name{font-size:15px;font-weight:500;color:var(--carbon);letter-spacing:-.02em}
+.product-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px}
+.product-category{font-size:12px;color:var(--zinc)}
+.product-price{font-size:14px;font-weight:600;color:var(--carbon);white-space:nowrap}
+.product-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.product-wa,.product-add{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:10px 12px;border-radius:9999px;font-size:13px;font-weight:600;transition:transform .2s,box-shadow .2s}
+.product-wa{background:var(--green);color:var(--white)}
+.product-wa:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(37,211,102,.24)}
+.product-wa svg,.product-add svg{width:17px;height:17px;fill:currentColor;flex-shrink:0}
+.product-add{background:var(--carbon);color:var(--white)}
+.product-add:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.cart-toast{position:fixed;top:82px;right:24px;z-index:1101;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 32px);padding:11px 16px;border:1px solid rgba(201,169,110,.4);border-radius:12px;background:rgba(24,24,27,.96);box-shadow:0 8px 24px rgba(0,0,0,.16);color:var(--white);font-size:13px;font-weight:500;opacity:0;transform:translateY(-8px);visibility:hidden;pointer-events:none;transition:opacity .22s ease,transform .22s ease,visibility .22s ease}
+.cart-toast::before{content:'✓';color:var(--gold);font-weight:700}
+.cart-toast.show{opacity:1;transform:translateY(0);visibility:visible}
+.cart-summary{margin:0 0 24px;padding:18px 20px;border:1px solid var(--mist);border-radius:14px;background:var(--surface)}
+.cart-summary[hidden]{display:none}
+.cart-summary-header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.cart-summary-title{font-size:14px;font-weight:600;color:var(--carbon)}
+.cart-clear{font-size:12px;font-weight:500;color:var(--zinc);text-decoration:underline;text-underline-offset:3px}
+.cart-summary-list{display:grid;gap:8px;margin-top:12px;list-style:none}
+.cart-summary-list li{display:flex;justify-content:space-between;gap:16px;font-size:13px;color:var(--zinc)}
+.cart-drawer-backdrop{position:fixed;inset:0;z-index:1200;background:rgba(24,24,27,.56);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+.cart-drawer-backdrop.open{opacity:1;visibility:visible}
+.cart-drawer{position:fixed;top:0;right:0;z-index:1201;display:flex;flex-direction:column;width:min(440px,100vw);height:100vh;height:100dvh;background:var(--white);box-shadow:-16px 0 48px rgba(0,0,0,.18);transform:translateX(100%);visibility:hidden;transition:transform .28s ease,visibility .28s ease}
+.cart-drawer.open{transform:translateX(0);visibility:visible}
+.cart-drawer[aria-hidden="true"]{pointer-events:none}
+.cart-drawer-header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px;border-bottom:1px solid var(--mist)}
+.cart-drawer-kicker{display:block;margin-bottom:4px;color:var(--wine);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.cart-drawer-header h2{margin:0;color:var(--carbon);font-family:var(--serif);font-size:26px;font-weight:500}
+.cart-drawer-close{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--fog);color:var(--carbon);font-size:26px;line-height:1}
+.cart-drawer-body{flex:1;overflow-y:auto;padding:8px 24px}
+.cart-drawer-items{display:grid}
+.cart-drawer-item{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--mist)}
+.cart-drawer-item-name{color:var(--carbon);font-size:14px;font-weight:600}
+.cart-drawer-item-detail{margin-top:5px;color:var(--zinc);font-size:12px}
+.cart-drawer-item-subtotal{align-self:center;color:var(--carbon);font-size:13px;font-weight:600;white-space:nowrap}
+.cart-drawer-empty{padding:24px 0;color:var(--zinc);font-size:14px;text-align:center}
+.cart-drawer-empty[hidden],.cart-drawer-footer[hidden]{display:none}
+.cart-drawer-footer{padding:20px 24px 24px;border-top:1px solid var(--mist);background:var(--white)}
+.cart-drawer-total{display:flex;justify-content:space-between;gap:16px;margin-bottom:16px;color:var(--carbon);font-size:14px;font-weight:600}
+.cart-drawer-clear{display:block;margin:0 auto 14px;color:var(--zinc);font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.cart-order-whatsapp{display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:12px 16px;border-radius:9999px;background:var(--green);color:var(--white);font-size:14px;font-weight:600;text-align:center;transition:background .2s,transform .2s}
+.cart-order-whatsapp:hover{background:#1eb85a;transform:translateY(-1px)}
+.cart-order-whatsapp svg{width:19px;height:19px;fill:currentColor;flex-shrink:0}
+.cart-order-whatsapp[hidden]{display:none}
+.cart-drawer-note{margin:10px 0 0;color:var(--zinc);font-size:11px;text-align:center}
+body.cart-drawer-open{overflow:hidden}
+
+/* WhatsApp flotante */
+.wa-float{position:fixed;right:24px;bottom:24px;z-index:900;display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:var(--green);color:var(--white);box-shadow:0 10px 30px rgba(37,211,102,.35);transition:transform .2s,box-shadow .2s}
+.wa-float:hover{transform:scale(1.06);box-shadow:0 14px 36px rgba(37,211,102,.45)}
+.wa-float svg{width:28px;height:28px;fill:currentColor}
+
+/* ========== SERVICES ========== */
+.services{background:var(--surface)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.service-card{background:var(--white);border-radius:16px;padding:32px;transition:transform .3s}
+.service-card:hover{transform:translateY(-2px)}
+.service-icon{width:48px;height:48px;border-radius:12px;background:var(--wine-soft);display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.service-icon svg{width:24px;height:24px;stroke:var(--wine);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.service-title{font-size:16px;font-weight:600;color:var(--carbon);margin-bottom:8px;letter-spacing:-.02em}
+.service-desc{font-size:13px;color:var(--zinc);line-height:1.6}
+
+/* ========== LOCATION ========== */
+.location{background:var(--white)}
+.location-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:48px}
+.location-info h3{font-family:var(--serif);font-size:28px;font-weight:400;letter-spacing:-.02em;margin-bottom:16px}
+.location-info p{font-size:14px;color:var(--zinc);line-height:1.7;margin-bottom:24px}
+.location-detail{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.location-detail svg{width:18px;height:18px;stroke:var(--wine);fill:none;stroke-width:1.5;flex-shrink:0}
+.location-detail span{font-size:14px;color:var(--carbon)}
+.location-map{position:relative;width:100%;height:400px;background:var(--fog);border-radius:16px;overflow:hidden}
+.map-visual{width:100%;height:100%;position:relative;background:#EDE8E0}
+.map-grid{position:absolute;inset:0;opacity:.15}
+.map-grid line{stroke:var(--zinc);stroke-width:.5}
+.map-street{position:absolute;background:var(--white);border-radius:2px}
+.map-block{position:absolute;background:rgba(139,26,74,.08);border-radius:4px}
+.map-pin{position:absolute;top:50%;left:50%;transform:translate(-50%,-100%);z-index:3}
+.map-pin-head{width:36px;height:36px;background:var(--wine);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(139,26,74,.3);animation:pin-pulse 2s infinite}
+.map-pin-head svg{width:18px;height:18px;fill:var(--white)}
+.map-pin-stem{width:2px;height:16px;background:var(--wine);margin:0 auto;border-radius:0 0 2px 2px}
+.map-pin-shadow{width:20px;height:6px;background:rgba(0,0,0,.12);border-radius:50%;margin:-2px auto 0;filter:blur(2px)}
+@keyframes pin-pulse{0%,100%{box-shadow:0 4px 16px rgba(139,26,74,.3)}50%{box-shadow:0 4px 24px rgba(139,26,74,.5)}}
+.map-label{position:absolute;bottom:16px;left:16px;background:var(--white);padding:10px 16px;border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,.08);font-size:12px;color:var(--carbon);font-weight:500;display:flex;align-items:center;gap:8px}
+.map-label span.dot{width:6px;height:6px;border-radius:50%;background:var(--wine)}
+
+/* ========== CTA ========== */
+.cta-section{background:var(--carbon);padding:clamp(80px,10vw,140px) clamp(20px,5vw,48px);text-align:center}
+.cta-title{font-family:var(--serif);font-size:clamp(36px,6vw,72px);font-weight:400;color:var(--white);line-height:1.05;letter-spacing:-.03em;margin-bottom:16px}
+.cta-title em{font-style:italic;color:var(--wine-light)}
+.cta-sub{font-size:15px;color:rgba(255,255,255,.45);max-width:500px;margin:0 auto 40px;line-height:1.6}
+.cta-btn{display:inline-flex;align-items:center;gap:10px;background:var(--green);color:var(--white);font-size:16px;font-weight:500;padding:16px 40px;border-radius:9999px;transition:transform .2s,box-shadow .2s}
+.cta-btn:hover{transform:scale(1.04);box-shadow:0 8px 30px rgba(37,211,102,.3)}
+.cta-btn svg{width:20px;height:20px;fill:currentColor}
+
+/* ========== FOOTER ========== */
+.footer{background:var(--carbon);border-top:1px solid rgba(255,255,255,.06)}
+.footer-brand{padding:clamp(40px,6vw,80px) clamp(20px,5vw,48px);text-align:center}
+.footer-logo{font-family:var(--serif);font-size:clamp(48px,12vw,140px);font-weight:600;color:var(--wine);letter-spacing:-.03em;line-height:.9;opacity:.4}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,5vw,48px);border-top:1px solid rgba(255,255,255,.06)}
+.footer-bottom p{font-size:12px;color:rgba(255,255,255,.3)}
+.footer-bottom a{font-size:12px;color:rgba(255,255,255,.3);transition:color .3s}
+.footer-bottom a:hover{color:var(--white)}
+.footer-links{display:flex;gap:24px}
+.footer-links a[href*="wa.me"]{display:flex;align-items:center;gap:6px}
+.footer-links a svg{width:14px;height:14px;fill:currentColor;flex-shrink:0}
+
+/* ========== LIGHTBOX ========== */
+.lightbox{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(8px)}
+.lightbox.open{display:flex}
+.lightbox img{max-width:90vw;max-height:85vh;object-fit:contain;border-radius:12px}
+.lightbox-close{position:absolute;top:24px;right:24px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:var(--white);font-size:20px;cursor:pointer;transition:background .3s}
+.lightbox-close:hover{background:rgba(255,255,255,.2)}
+
+/* ========== SCROLL ANIMATIONS ========== */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ========== RESPONSIVE ========== */
+@media(max-width:1024px){
+  .nav-links{display:none}
+  .nav-toggle{display:flex}
+  .nav-actions{gap:12px}
+  .nav.open .nav-links{display:flex;position:absolute;top:44px;right:0;width:min(260px,calc(100vw - 48px));flex-direction:column;background:rgba(24,24,27,.96);padding:20px;border-radius:16px;gap:16px}
+  .nav.open .nav-links a{font-size:15px;padding:8px 0}
+  .about-grid{grid-template-columns:1fr}
+  .values{grid-template-columns:repeat(2,1fr)}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .services-grid{grid-template-columns:1fr 1fr}
+  .location-wrap{grid-template-columns:1fr}
+  .hero-sub{flex-direction:column;gap:20px;padding:0 24px;position:relative;bottom:auto;margin-top:40px}
+  .status{top:auto;right:auto;bottom:24px;left:24px}
+}
+@media(max-width:768px){
+  .hero-brand{flex-direction:column;gap:16px}
+  .hero-text{text-align:center !important;font-size:clamp(48px,14vw,80px)}
+  .hero-img-wrap img{object-position:center center}
+  .values{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .catalog-grid{grid-template-columns:1fr 1fr}
+  .services-grid{grid-template-columns:1fr}
+  .showcase-card{flex:0 0 260px}
+  .showcase-card img{height:360px}
+  .nav{top:20px;left:20px;right:20px}
+  .footer-bottom{flex-direction:column;gap:16px;text-align:center}
+}
+@media(max-width:480px){
+  .catalog-grid{grid-template-columns:1fr}
+  .product-card img{height:320px}
+  .stats-grid{grid-template-columns:1fr}
+  .wa-float{right:16px;bottom:16px;width:52px;height:52px}
+  .cart-toast{top:72px;right:16px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo"><span>D</span>ANNA</a>
+  <div class="nav-links">
+    <a href="#nosotros">Nosotros</a>
+    <a href="#coleccion">Colección</a>
+    <a href="#catalogo">Catálogo</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <div class="nav-actions">
+    <button class="nav-cart" id="navCart" type="button" aria-label="Ver carrito" aria-controls="cartDrawer" aria-expanded="false" onclick="openCartDrawer()" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7V6a6 6 0 0 1 12 0v1h3v17H3V7h3zm2 0h8V6a4 4 0 0 0-8 0v1zm-3 2v13h14V9H5z"/></svg>
+      <span class="nav-cart-count" id="navCartCount">0</span>
+    </button>
+    <div class="nav-toggle" onclick="document.getElementById('nav').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<div class="cart-toast" id="cartToast" role="status" aria-live="polite" aria-atomic="true" aria-hidden="true"></div>
+<div class="cart-drawer-backdrop" id="cartDrawerBackdrop" aria-hidden="true" onclick="closeCartDrawer()"></div>
+<aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" aria-hidden="true">
+  <div class="cart-drawer-header">
+    <div>
+      <span class="cart-drawer-kicker">Tu selección</span>
+      <h2 id="cartDrawerTitle">Tu bolsa</h2>
+    </div>
+    <button class="cart-drawer-close" type="button" aria-label="Cerrar carrito" onclick="closeCartDrawer()">×</button>
+  </div>
+  <div class="cart-drawer-body">
+    <div class="cart-drawer-items" id="cartDrawerItems" aria-live="polite"></div>
+    <p class="cart-drawer-empty" id="cartDrawerEmpty" hidden>Tu bolsa está vacía. Agrega un vestido para comenzar.</p>
+  </div>
+  <div class="cart-drawer-footer" id="cartDrawerFooter" hidden>
+    <div class="cart-drawer-total">
+      <span>Total estimado</span>
+      <span id="cartDrawerTotal">RD$ 0</span>
+    </div>
+    <button class="cart-drawer-clear" type="button" onclick="clearCart()">Vaciar bolsa</button>
+    <a class="cart-order-whatsapp" id="cartOrderWhatsApp" href="https://wa.me/18495396981" target="_blank" rel="noopener">
+      Enviar pedido por WhatsApp
+    </a>
+    <p class="cart-drawer-note">Se enviarán todos los productos y cantidades de tu bolsa.</p>
+  </div>
+</aside>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="status">
+    <div class="status-dot"></div>
+    <span>Abierto · Atendemos por WhatsApp</span>
+  </div>
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-shimmer"></div>
+  <div class="hero-img-wrap">
+    <img src="https://images.pexels.com/photos/30075298/pexels-photo-30075298.jpeg?auto=compress&cs=tinysrgb&w=1600&h=1000&fit=crop" alt="Vestido de gala Danna Online" id="heroImg">
+  </div>
+  <div class="hero-brand">
+    <div class="hero-text left" id="heroLeft">DANNA</div>
+    <div class="hero-text right" id="heroRight">ONLINE</div>
+  </div>
+  <div class="hero-sub">
+    <div class="hero-sub-left">
+      <p><strong>Santo Domingo, RD</strong><br>Vestidos de gala, cocktail y moda femenina premium. Elegancia que define tu estilo.</p>
+    </div>
+    <div class="hero-sub-right">
+      <span>Desliza</span>
+      <div class="arrow">↓</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Vestidos de Gala</span><span>Cocktail</span><span>Moda Femenina</span><span>Santo Domingo RD</span><span>Elegancia</span><span>Estilo Premium</span><span>Envíos Nacionales</span><span>WhatsApp</span>
+    <span>Vestidos de Gala</span><span>Cocktail</span><span>Moda Femenina</span><span>Santo Domingo RD</span><span>Elegancia</span><span>Estilo Premium</span><span>Envíos Nacionales</span><span>WhatsApp</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section about" id="nosotros">
+  <div class="section-header reveal">
+    <span class="section-label">(01) Nosotros</span>
+    <span class="section-label-right">Danna Online RD</span>
+  </div>
+  <div class="section-title reveal">Moda femenina que transforma <em>momentos</em> en recuerdos inolvidables.</div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      En <strong>Danna Online</strong> creemos que cada mujer merece sentirse extraordinaria. Desde Santo Domingo, llevamos más de mil piezas seleccionadas a mujeres de toda la República Dominicana. Cada vestido en nuestra colección ha sido elegido pensando en la mujer que lo llevará: su confianza, su estilo, su momento.
+    </div>
+    <div class="about-text reveal">
+      No somos solo una tienda — somos tu aliada en cada evento especial. Desde la gala más exclusiva hasta la celebración más íntima, nuestras piezas hablan por ti. <strong>Atención personalizada</strong>, envíos a todo el país y una experiencia de compra pensada para ti.
+    </div>
+  </div>
+  <div class="values reveal">
+    <div class="value-card">
+      <div class="value-num">01</div>
+      <div class="value-title">Calidad Premium</div>
+      <div class="value-desc">Cada pieza seleccionada con los más altos estándares de calidad y acabado.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-num">02</div>
+      <div class="value-title">Atención Personal</div>
+      <div class="value-desc">Asesoría directa por WhatsApp. Te ayudamos a encontrar tu vestido ideal.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-num">03</div>
+      <div class="value-title">Envíos Nacionales</div>
+      <div class="value-desc">Llevamos tu pedido a cualquier punto de la República Dominicana.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-num">04</div>
+      <div class="value-title">Variedad Exclusiva</div>
+      <div class="value-desc">+1,000 piezas para cada ocasión: gala, cocktail, casual y más.</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stats-grid">
+    <div class="stat reveal">
+      <div class="stat-num" data-target="5145">0</div>
+      <div class="stat-label">Seguidoras en Instagram</div>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-num" data-target="1160">0</div>
+      <div class="stat-label">Piezas publicadas</div>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-num">24<span>hrs</span></div>
+      <div class="stat-label">Atención por WhatsApp</div>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-num">RD<span>+</span></div>
+      <div class="stat-label">Envíos a todo el país</div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOWCASE -->
+<section class="showcase" id="coleccion">
+  <div class="section-header reveal">
+    <span class="section-label">(02) Colección Destacada</span>
+    <span class="section-label-right">Temporada actual</span>
+  </div>
+  <h2 class="showcase-title reveal">Piezas seleccionadas para <em>brillar.</em></h2>
+  <div class="showcase-scroll">
+    <div class="showcase-card" onclick="openLightbox(this)">
+      <img src="https://images.pexels.com/photos/34160661/pexels-photo-34160661.jpeg?auto=compress&cs=tinysrgb&w=300&h=420&fit=crop" alt="Vestido de Gala Vino">
+      <div class="showcase-card-info">
+        <div class="showcase-card-num">01</div>
+        <div class="showcase-card-name">Vestido de Gala Vino</div>
+        <div class="showcase-card-tag">Gala · Un hombro · Corte sirena</div>
+      </div>
+    </div>
+    <div class="showcase-card" onclick="openLightbox(this)">
+      <img src="https://images.pexels.com/photos/18848391/pexels-photo-18848391.jpeg?auto=compress&cs=tinysrgb&w=300&h=420&fit=crop" alt="Vestido Cocktail Fuchsia">
+      <div class="showcase-card-info">
+        <div class="showcase-card-num">02</div>
+        <div class="showcase-card-name">Vestido Cocktail Fuchsia</div>
+        <div class="showcase-card-tag">Cocktail · Escote V · Plisado</div>
+      </div>
+    </div>
+    <div class="showcase-card" onclick="openLightbox(this)">
+      <img src="https://images.pexels.com/photos/30075298/pexels-photo-30075298.jpeg?auto=compress&cs=tinysrgb&w=300&h=420&fit=crop" alt="Vestido Champagne Elegante">
+      <div class="showcase-card-info">
+        <div class="showcase-card-num">03</div>
+        <div class="showcase-card-name">Vestido Champagne Elegante</div>
+        <div class="showcase-card-tag">Elegante · Manga larga · Nudo lateral</div>
+      </div>
+    </div>
+    <div class="showcase-card" onclick="openLightbox(this)">
+      <img src="https://images.pexels.com/photos/28627813/pexels-photo-28627813.jpeg?auto=compress&cs=tinysrgb&w=300&h=420&fit=crop" alt="Vestido Negro Clásico">
+      <div class="showcase-card-info">
+        <div class="showcase-card-num">04</div>
+        <div class="showcase-card-name">Vestido Negro Clásico</div>
+        <div class="showcase-card-tag">Clásico · Strapless · Corte A</div>
+      </div>
+    </div>
+    <div class="showcase-card" onclick="openLightbox(this)">
+      <img src="https://images.pexels.com/photos/39310982/pexels-photo-39310982.jpeg?auto=compress&cs=tinysrgb&w=300&h=420&fit=crop" alt="Vestido Dorado Sol">
+      <div class="showcase-card-info">
+        <div class="showcase-card-num">05</div>
+        <div class="showcase-card-name">Vestido Dorado Sol</div>
+        <div class="showcase-card-tag">Casual elegante · Volantes · Fluido</div>
+      </div>
+    </div>
+    <div class="showcase-card" onclick="openLightbox(this)">
+      <img src="https://images.pexels.com/photos/39655102/pexels-photo-39655102.jpeg?auto=compress&cs=tinysrgb&w=300&h=420&fit=crop" alt="Vestido Blanco Nupcial">
+      <div class="showcase-card-info" style="background:linear-gradient(transparent,rgba(139,26,74,.7))">
+        <div class="showcase-card-num">06</div>
+        <div class="showcase-card-name">Vestido Blanco Nupcial</div>
+        <div class="showcase-card-tag">Nupcial · Tul · Bordado floral</div>
+      </div>
+    </div>
+    <a href="https://www.instagram.com/danna_onlinerd/" target="_blank" class="showcase-cta">
+      <div class="showcase-cta-text">Ver las</div>
+      <div class="showcase-cta-num">1K+</div>
+      <div class="showcase-cta-label">Piezas en Instagram</div>
+      <div class="showcase-cta-arrow">→</div>
+    </a>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<section class="section catalog" id="catalogo">
+  <div class="section-header reveal">
+    <span class="section-label">(03) Catálogo</span>
+    <span class="section-label-right">Consulta disponibilidad por WhatsApp</span>
+  </div>
+  <div class="section-title reveal">Vestidos y moda para cada <em>ocasión.</em></div>
+  <div class="catalog-filters reveal">
+    <button class="filter-pill active" onclick="filterProducts('all',this)">Todos</button>
+    <button class="filter-pill" onclick="filterProducts('gala',this)">Gala</button>
+    <button class="filter-pill" onclick="filterProducts('cocktail',this)">Cocktail</button>
+    <button class="filter-pill" onclick="filterProducts('casual',this)">Casual</button>
+    <button class="filter-pill" onclick="filterProducts('nupcial',this)">Nupcial</button>
+  </div>
+  <div class="cart-summary" id="cartSummary" aria-live="polite" hidden>
+    <div class="cart-summary-header">
+      <div class="cart-summary-title" id="cartSummaryTitle">Carrito</div>
+      <button class="cart-clear" type="button" onclick="clearCart()">Vaciar carrito</button>
+    </div>
+    <ul class="cart-summary-list" id="cartSummaryList"></ul>
+  </div>
+  <div class="catalog-grid" id="catalogGrid">
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services" id="servicios">
+  <div class="section-header reveal">
+    <span class="section-label">(04) Servicios</span>
+    <span class="section-label-right">Tu experiencia completa</span>
+  </div>
+  <div class="section-title reveal">Todo lo que necesitas para tu <em>momento</em> especial.</div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <div class="service-title">Asesoría Personal</div>
+      <div class="service-desc">Te guiamos para encontrar la pieza perfecta según tu tipo de cuerpo, el evento y tu estilo personal.</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </div>
+      <div class="service-title">Envíos a Todo RD</div>
+      <div class="service-desc">Recibe tu vestido en cualquier punto de la República Dominicana con envío seguro y empaque premium.</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <div class="service-title">Garantía de Calidad</div>
+      <div class="service-desc">Cada pieza pasa por un control de calidad riguroso. Te enviamos fotos y video reales antes de confirmar.</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      </div>
+      <div class="service-title">Pagos Flexibles</div>
+      <div class="service-desc">Aceptamos transferencias, efectivo y pagos por Banreservas, Popular, BHD y más.</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <div class="service-title">Atención 24/7</div>
+      <div class="service-desc">Nuestro equipo está disponible por WhatsApp para responder tus preguntas cuando lo necesites.</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <div class="service-title">Colección Exclusiva</div>
+      <div class="service-desc">Piezas únicas que no encontrarás en otro lugar. Nuevas llegadas cada semana directo a nuestra tienda.</div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="section location" id="contacto">
+  <div class="section-header reveal">
+    <span class="section-label">(05) Ubicación</span>
+    <span class="section-label-right">Visítanos</span>
+  </div>
+  <div class="section-title reveal">Encuéntranos en <em>Santo Domingo.</em></div>
+  <div class="location-wrap">
+    <div class="location-info reveal">
+      <h3>Danna Online RD</h3>
+      <p>Visita nuestra tienda física o haz tu pedido por WhatsApp. Te atendemos con la misma dedicación en ambos canales.</p>
+      <div class="location-detail">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Santo Domingo, República Dominicana</span>
+      </div>
+      <div class="location-detail">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>849-539-6981</span>
+      </div>
+      <div class="location-detail">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        <span>@danna_onlinerd</span>
+      </div>
+      <a href="https://wa.me/18495396981" target="_blank" class="cta-btn" style="margin-top:24px;font-size:14px;padding:12px 28px">
+        <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+        Escríbenos
+      </a>
+    </div>
+    <div class="location-map reveal">
+      <div class="map-visual">
+        <svg class="map-grid" width="100%" height="100%"><defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="40" y2="0"/><line x1="0" y1="0" x2="0" y2="40"/></pattern></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>
+        <div class="map-street" style="width:70%;height:3px;top:35%;left:10%;background:var(--ash);opacity:.4"></div>
+        <div class="map-street" style="width:3px;height:60%;top:15%;left:45%;background:var(--ash);opacity:.4"></div>
+        <div class="map-street" style="width:60%;height:3px;top:60%;left:25%;background:var(--ash);opacity:.4"></div>
+        <div class="map-street" style="width:3px;height:50%;top:25%;left:70%;background:var(--ash);opacity:.4"></div>
+        <div class="map-block" style="width:60px;height:40px;top:22%;left:20%"></div>
+        <div class="map-block" style="width:50px;height:60px;top:40%;left:55%"></div>
+        <div class="map-block" style="width:70px;height:35px;top:65%;left:30%"></div>
+        <div class="map-block" style="width:45px;height:45px;top:20%;left:60%"></div>
+        <div class="map-block" style="width:55px;height:50px;top:55%;left:75%"></div>
+        <div class="map-pin">
+          <div class="map-pin-head">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3" fill="#8B1A4A" stroke="#fff" stroke-width="1"/></svg>
+          </div>
+          <div class="map-pin-stem"></div>
+          <div class="map-pin-shadow"></div>
+        </div>
+        <div class="map-label"><span class="dot"></span> Santo Domingo, RD</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-title reveal">¿Lista para encontrar tu <em>vestido</em> ideal?</div>
+  <p class="cta-sub reveal">Escríbenos por WhatsApp y te asesoramos personalmente. Envíos a toda la República Dominicana.</p>
+  <a href="https://wa.me/18495396981" target="_blank" class="cta-btn reveal">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+    Escríbenos por WhatsApp
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-brand">
+    <div class="footer-logo">DANNA</div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2024 Danna Online RD. Todos los derechos reservados.</p>
+    <div class="footer-links">
+      <a href="https://www.instagram.com/danna_onlinerd/" target="_blank">Instagram</a>
+      <a href="https://wa.me/18495396981" target="_blank">WhatsApp</a>
+      <a href="#nosotros">Nosotros</a>
+    </div>
+    <a href="#">Volver arriba ↑</a>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <div class="lightbox-close">✕</div>
+  <img src="" alt="Preview" id="lightboxImg">
+</div>
+
+<a href="https://wa.me/18495396981" target="_blank" rel="noopener" class="wa-float" aria-label="Abrir chat de WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.37 0-4.567-.82-6.29-2.191l-.44-.362-3.082 1.034 1.034-3.082-.362-.44A9.956 9.956 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+</a>
+
+<script>
+// Pexels image helper
+function pxImg(id, w, h) {
+  return 'https://images.pexels.com/photos/' + id + '/pexels-photo-' + id + '.jpeg?auto=compress&cs=tinysrgb&w=' + w + '&h=' + h + '&fit=crop';
+}
+
+function formatProductPrice(price) {
+  return 'RD$ ' + new Intl.NumberFormat('es-DO').format(price);
+}
+
+const DANNA_WHATSAPP = '18495396981';
+const WHATSAPP_ICON_PATHS = '<path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .07 3.555.068 7.923c0 1.4.366 2.763 1.062 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.365 0 7.92-3.556 7.922-7.923a7.9 7.9 0 0 0-2.32-5.614zM7.998 14.53a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.495.654.666-2.433-.156-.25a6.6 6.6 0 0 1-1.007-3.514c0-3.638 2.96-6.597 6.6-6.597a6.56 6.56 0 0 1 4.664 1.933 6.56 6.56 0 0 1 1.929 4.666c-.001 3.638-2.96 6.605-6.605 6.605z"/><path d="M11.39 9.833c-.185-.092-1.09-.538-1.26-.6-.17-.061-.294-.092-.417.092-.123.185-.478.6-.586.723-.108.123-.216.139-.4.046-.185-.092-.78-.287-1.486-.916-.55-.49-.92-1.09-1.028-1.275-.108-.185-.012-.285.081-.377.083-.082.185-.216.277-.324.092-.108.123-.185.185-.308.062-.123.03-.231-.015-.324-.046-.092-.416-1.002-.57-1.372-.15-.36-.302-.311-.416-.317-.108-.005-.231-.006-.354-.006s-.323.046-.493.231c-.17.185-.647.632-.647 1.54 0 .91.662 1.789.754 1.912.092.123 1.303 1.99 3.156 2.79.441.19.785.304 1.054.389.443.141.847.121 1.166.073.356-.053 1.09-.446 1.244-.877.154-.43.154-.8.108-.877-.046-.077-.17-.123-.355-.215z"/>';
+
+function applyWhatsAppIcons(){
+  document.querySelectorAll('a[href*="wa.me"]').forEach(function(link){
+    var icon = link.querySelector('svg');
+    if(!icon){
+      icon = document.createElementNS('http://www.w3.org/2000/svg','svg');
+      link.insertBefore(icon,link.firstChild);
+    }
+    icon.setAttribute('viewBox','0 0 16 16');
+    icon.setAttribute('aria-hidden','true');
+    icon.innerHTML = WHATSAPP_ICON_PATHS;
+  });
+}
+
+function getProductWhatsAppLink(p) {
+  const message = 'Hola! Me interesa el producto:\n' +
+    'Nombre: ' + p.name + '\n' +
+    'Precio: ' + formatProductPrice(p.price);
+  return 'https://wa.me/' + DANNA_WHATSAPP + '?text=' + encodeURIComponent(message);
+}
+
+// Products data with real Pexels images
+const products = [
+  {name:'Vestido Sirena Vino',category:'gala',tag:'Gala · Corte sirena',price:6500,badge:'Destacado',img:pxImg(34160661,400,500)},
+  {name:'Vestido Cocktail Rojo',category:'cocktail',tag:'Cocktail · Escote corazón',price:4200,badge:'Nuevo',img:pxImg(6234216,400,500)},
+  {name:'Vestido Largo Champagne',category:'gala',tag:'Gala · Manga larga',price:5800,badge:'',img:pxImg(30075298,400,500)},
+  {name:'Vestido Fuchsia Plisado',category:'cocktail',tag:'Cocktail · Plisado',price:3900,badge:'Popular',img:pxImg(18848391,400,500)},
+  {name:'Vestido Negro Elegante',category:'gala',tag:'Gala · Strapless',price:5200,badge:'Clásico',img:pxImg(28627813,400,500)},
+  {name:'Vestido Blush Rosa',category:'casual',tag:'Casual elegante · Nudo',price:3000,badge:'',img:pxImg(32292470,400,500)},
+  {name:'Vestido Blanco Nupcial',category:'nupcial',tag:'Nupcial · Tul bordado',price:8500,badge:'Nuevo',img:pxImg(39655102,400,500)},
+  {name:'Vestido Dorado Sol',category:'casual',tag:'Casual · Volantes',price:2800,badge:'',img:pxImg(39310982,400,500)},
+  {name:'Vestido Largo Vino Tinto',category:'gala',tag:'Gala · Espalda descubierta',price:7200,badge:'Destacado',img:pxImg(15752094,400,500)},
+  {name:'Vestido Blanco Elegante',category:'nupcial',tag:'Nupcial · Corte imperio',price:7800,badge:'',img:pxImg(19784650,400,500)},
+  {name:'Vestido Coral Cocktail',category:'cocktail',tag:'Cocktail · Asimétrico',price:4500,badge:'Nuevo',img:pxImg(29059853,400,500)},
+  {name:'Vestido Rosa Palo',category:'casual',tag:'Casual · Midi',price:3200,badge:'',img:pxImg(30081663,400,500)}
+];
+
+const cart = [];
+var cartToastTimer;
+
+function showCartToast(productName){
+  var toast = document.getElementById('cartToast');
+  toast.textContent = productName + ' agregado al carrito';
+  toast.classList.add('show');
+  toast.setAttribute('aria-hidden','false');
+  window.clearTimeout(cartToastTimer);
+  cartToastTimer = window.setTimeout(function(){
+    toast.classList.remove('show');
+    toast.setAttribute('aria-hidden','true');
+  },2200);
+}
+
+function openCartDrawer(){
+  if(!cart.length) return;
+  document.getElementById('cartDrawer').classList.add('open');
+  document.getElementById('cartDrawer').setAttribute('aria-hidden','false');
+  document.getElementById('cartDrawerBackdrop').classList.add('open');
+  document.getElementById('cartDrawerBackdrop').setAttribute('aria-hidden','false');
+  document.getElementById('navCart').setAttribute('aria-expanded','true');
+  document.body.classList.add('cart-drawer-open');
+  document.querySelector('.cart-drawer-close').focus();
+}
+
+function closeCartDrawer(){
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.getElementById('cartDrawer').setAttribute('aria-hidden','true');
+  document.getElementById('cartDrawerBackdrop').classList.remove('open');
+  document.getElementById('cartDrawerBackdrop').setAttribute('aria-hidden','true');
+  document.getElementById('navCart').setAttribute('aria-expanded','false');
+  document.body.classList.remove('cart-drawer-open');
+  if(!document.getElementById('navCart').hidden){
+    document.getElementById('navCart').focus();
+  }
+}
+
+function getCartWhatsAppLink(){
+  var total = cart.reduce(function(sum,item){ return sum + item.price * item.quantity; },0);
+  var lines = cart.map(function(item){
+    return '- ' + item.name + ': ' + item.quantity + ' x ' + formatProductPrice(item.price) +
+      ' = ' + formatProductPrice(item.price * item.quantity);
+  });
+  var message = 'Hola, quiero realizar este pedido:\n\n' + lines.join('\n') +
+    '\n\nTotal estimado: ' + formatProductPrice(total);
+  return 'https://wa.me/' + DANNA_WHATSAPP + '?text=' + encodeURIComponent(message);
+}
+
+function createProductCard(p){
+  return '<div class="product-card reveal" data-cat="' + p.category + '" onclick="openLightbox(this)">' +
+    '<img src="' + p.img + '" alt="' + p.name + '" loading="lazy">' +
+    (p.badge ? '<div class="product-badge' + (p.badge==='Nuevo' ? ' new' : '') + '">' + p.badge + '</div>' : '') +
+    '<div class="product-info">' +
+      '<div class="product-name">' + p.name + '</div>' +
+      '<div class="product-meta">' +
+        '<span class="product-category">' + p.tag + '</span>' +
+        '<span class="product-price">' + formatProductPrice(p.price) + '</span>' +
+      '</div>' +
+      '<div class="product-actions">' +
+      '<a href="' + getProductWhatsAppLink(p) + '" target="_blank" rel="noopener" class="product-wa" aria-label="Pedir ' + p.name + ' por WhatsApp" onclick="event.stopPropagation()">' +
+        '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .07 3.555.068 7.923c0 1.4.366 2.763 1.062 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.365 0 7.92-3.556 7.922-7.923a7.9 7.9 0 0 0-2.32-5.614zM7.998 14.53a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.495.654.666-2.433-.156-.25a6.6 6.6 0 0 1-1.007-3.514c0-3.638 2.96-6.597 6.6-6.597a6.56 6.56 0 0 1 4.664 1.933 6.56 6.56 0 0 1 1.929 4.666c-.001 3.638-2.96 6.605-6.605 6.605z"/><path d="M11.39 9.833c-.185-.092-1.09-.538-1.26-.6-.17-.061-.294-.092-.417.092-.123.185-.478.6-.586.723-.108.123-.216.139-.4.046-.185-.092-.78-.287-1.486-.916-.55-.49-.92-1.09-1.028-1.275-.108-.185-.012-.285.081-.377.083-.082.185-.216.277-.324.092-.108.123-.185.185-.308.062-.123.03-.231-.015-.324-.046-.092-.416-1.002-.57-1.372-.15-.36-.302-.311-.416-.317-.108-.005-.231-.006-.354-.006s-.323.046-.493.231c-.17.185-.647.632-.647 1.54 0 .91.662 1.789.754 1.912.092.123 1.303 1.99 3.156 2.79.441.19.785.304 1.054.389.443.141.847.121 1.166.073.356-.053 1.09-.446 1.244-.877.154-.43.154-.8.108-.877-.046-.077-.17-.123-.355-.215z"/></svg>' +
+        'Pedir' +
+      '</a>' +
+      '<button type="button" class="product-add" aria-label="Agregar ' + p.name + ' al carrito" onclick="event.stopPropagation();addToCart(this)">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45C4.52 15.37 5.48 17 7 17h12v-2H7l1.1-2h7.45c.75 0 1.41-.41 1.75-1.03L21 5H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2z"/></svg>' +
+        '<span>Agregar</span>' +
+      '</button>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function addToCart(button){
+  var productName = button.closest('.product-card').querySelector('.product-name').textContent;
+  var item = cart.find(function(product){ return product.name === productName; });
+  if(item){
+    item.quantity += 1;
+  } else {
+    var product = products.find(function(product){ return product.name === productName; });
+    cart.push({name:productName,price:product.price,quantity:1});
+  }
+  button.querySelector('span').textContent = 'Agregado';
+  button.setAttribute('aria-label',productName + ' agregado al carrito');
+  renderCart();
+  showCartToast(productName);
+}
+
+function renderCart(){
+  var summary = document.getElementById('cartSummary');
+  var list = document.getElementById('cartSummaryList');
+  var drawerItems = document.getElementById('cartDrawerItems');
+  var itemCount = cart.reduce(function(total,item){ return total + item.quantity; },0);
+  var total = cart.reduce(function(sum,item){ return sum + item.price * item.quantity; },0);
+  var navCart = document.getElementById('navCart');
+  summary.hidden = cart.length === 0;
+  navCart.hidden = itemCount === 0;
+  navCart.setAttribute('aria-label',itemCount ? 'Ver carrito (' + itemCount + ' productos)' : 'Ver carrito vacío');
+  document.getElementById('navCartCount').textContent = itemCount;
+  document.getElementById('cartSummaryTitle').textContent = 'Carrito (' + itemCount + ')';
+  list.textContent = '';
+  drawerItems.textContent = '';
+  document.getElementById('cartDrawerEmpty').hidden = cart.length > 0;
+  document.getElementById('cartDrawerFooter').hidden = cart.length === 0;
+  document.getElementById('cartDrawerTotal').textContent = formatProductPrice(total);
+  document.getElementById('cartOrderWhatsApp').href = getCartWhatsAppLink();
+  cart.forEach(function(item){
+    var row = document.createElement('li');
+    var name = document.createElement('span');
+    var quantity = document.createElement('span');
+    name.textContent = item.name;
+    quantity.textContent = '× ' + item.quantity + ' · ' + formatProductPrice(item.price);
+    row.appendChild(name);
+    row.appendChild(quantity);
+    list.appendChild(row);
+
+    var drawerRow = document.createElement('div');
+    var drawerDetails = document.createElement('div');
+    var drawerName = document.createElement('div');
+    var drawerQuantity = document.createElement('div');
+    var drawerSubtotal = document.createElement('div');
+    drawerRow.className = 'cart-drawer-item';
+    drawerDetails.className = 'cart-drawer-item-info';
+    drawerName.className = 'cart-drawer-item-name';
+    drawerQuantity.className = 'cart-drawer-item-detail';
+    drawerSubtotal.className = 'cart-drawer-item-subtotal';
+    drawerName.textContent = item.name;
+    drawerQuantity.textContent = item.quantity + ' × ' + formatProductPrice(item.price) + ' c/u';
+    drawerSubtotal.textContent = formatProductPrice(item.price * item.quantity);
+    drawerDetails.appendChild(drawerName);
+    drawerDetails.appendChild(drawerQuantity);
+    drawerRow.appendChild(drawerDetails);
+    drawerRow.appendChild(drawerSubtotal);
+    drawerItems.appendChild(drawerRow);
+  });
+}
+
+function clearCart(){
+  cart.length = 0;
+  renderCart();
+  document.querySelectorAll('.product-add').forEach(function(button){
+    button.querySelector('span').textContent = 'Agregar';
+    button.setAttribute('aria-label','Agregar ' + button.closest('.product-card').querySelector('.product-name').textContent + ' al carrito');
+  });
+}
+
+function renderProducts(filter){
+  var grid = document.getElementById('catalogGrid');
+  var filtered = filter === 'all' ? products : products.filter(function(p){ return p.category === filter; });
+  grid.innerHTML = filtered.map(createProductCard).join('');
+  grid.querySelectorAll('.product-card').forEach(function(card){
+    var button = card.querySelector('.product-add');
+    var productName = card.querySelector('.product-name').textContent;
+    if(cart.some(function(item){ return item.name === productName; })){
+      button.querySelector('span').textContent = 'Agregado';
+      button.setAttribute('aria-label',productName + ' agregado al carrito');
+    }
+  });
+  grid.querySelectorAll('.reveal').forEach(function(el){
+    setTimeout(function(){ el.classList.add('visible'); }, 50);
+  });
+}
+
+function filterProducts(cat, btn){
+  document.querySelectorAll('.filter-pill').forEach(function(p){ p.classList.remove('active'); });
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+// Lightbox
+function openLightbox(el){
+  var img = el.querySelector('img');
+  if(img){
+    document.getElementById('lightboxImg').src = img.src;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){
+    closeCartDrawer();
+    closeLightbox();
+  }
+});
+
+// Counter animation
+function animateCounters(){
+  document.querySelectorAll('.stat-num[data-target]').forEach(function(el){
+    var target = parseInt(el.dataset.target);
+    var duration = 2000;
+    var start = performance.now();
+    function tick(now){
+      var elapsed = now - start;
+      var progress = Math.min(elapsed / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(target * eased).toLocaleString('es-DO');
+      if(progress < 1) requestAnimationFrame(tick);
+      else el.textContent = target.toLocaleString('es-DO');
+    }
+    requestAnimationFrame(tick);
+  });
+}
+
+// Scroll reveal
+var observer = new IntersectionObserver(function(entries){
+  entries.forEach(function(entry){
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      if(entry.target.closest('.stats')){
+        animateCounters();
+      }
+    }
+  });
+}, {threshold: 0.1, rootMargin: '0px 0px -40px 0px'});
+
+document.querySelectorAll('.reveal').forEach(function(el){ observer.observe(el); });
+
+// Nav scroll behavior
+var lastScroll = 0;
+window.addEventListener('scroll', function(){
+  var nav = document.getElementById('nav');
+  var current = window.scrollY;
+  nav.classList.toggle('scrolled', current > 100);
+  lastScroll = current;
+});
+
+// ===== HERO ANIMATIONS =====
+
+// Letter reveal animation
+function animateHeroText(){
+  ['heroLeft','heroRight'].forEach(function(id){
+    var el = document.getElementById(id);
+    var text = el.textContent;
+    el.textContent = '';
+    for(var i = 0; i < text.length; i++){
+      var span = document.createElement('span');
+      span.className = 'letter';
+      span.textContent = text[i];
+      span.style.animationDelay = (id === 'heroLeft' ? i * 0.1 : (0.5 + i * 0.1)) + 's';
+      el.appendChild(span);
+    }
+  });
+}
+
+// Floating particles
+function createParticles(){
+  var container = document.getElementById('heroParticles');
+  var colors = ['rgba(201,169,110,.6)', 'rgba(139,26,74,.4)', 'rgba(196,80,122,.3)', 'rgba(255,255,255,.2)'];
+  for(var i = 0; i < 30; i++){
+    var p = document.createElement('div');
+    p.className = 'particle';
+    var size = 2 + Math.random() * 4;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.bottom = -(Math.random() * 20) + '%';
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    p.style.animationDuration = (8 + Math.random() * 12) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    container.appendChild(p);
+  }
+}
+
+// Initialize
+animateHeroText();
+createParticles();
+renderProducts('all');
+applyWhatsAppIcons();
+</script>
+
+</body>
+</html>
