@@ -45,11 +45,11 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 .nav-cart{position:relative;display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;color:var(--white);filter:drop-shadow(0 0 4px rgba(24,24,27,.55))}
 .nav-cart[hidden]{display:none}
 .nav-cart svg{width:24px;height:24px;fill:currentColor}
-.nav-cart-count{position:absolute;top:-2px;right:-3px;display:flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;border:2px solid var(--carbon);border-radius:9999px;background:var(--gold);color:var(--carbon);font-size:10px;font-weight:700;line-height:1}
+.nav-cart-count{position:absolute;top:-2px;right:-3px;display:flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;border:2px solid var(--carbon);border-radius:9999px;background:var(--gold);color:var(--carbon);font-size:12px;font-weight:700;line-height:1}
 .nav.scrolled .nav-cart{color:var(--carbon);filter:drop-shadow(0 0 4px rgba(255,255,255,.85))}
 .nav.scrolled .nav-cart-count{border-color:var(--white)}
 .nav-links{display:none}
-.nav-links a{font-size:13px;font-weight:400;color:rgba(255,255,255,.65);letter-spacing:-.01em;transition:color .3s}
+.nav-links a{font-size:15px;font-weight:400;color:rgba(255,255,255,.75);letter-spacing:-.01em;transition:color .3s}
 .nav-links a:hover{color:var(--white)}
 .nav-wa{display:none}
 
@@ -58,21 +58,22 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 .nav-toggle span{display:block;width:100%;height:2px;background:var(--white);border-radius:2px;transition:transform .3s,opacity .3s}
 
 /* ========== HERO ========== */
-.hero{min-height:100vh;background:var(--carbon);display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;overflow:hidden;padding:120px 24px 60px}
+.hero{--hero-shift-x:0px;--hero-shift-y:0px;--hero-text-shift-x:0px;--hero-text-shift-y:0px;min-height:100vh;background:var(--carbon);display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;overflow:hidden;padding:120px 24px 60px}
 .hero::before{content:'';position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(24,24,27,.82) 0%,rgba(24,24,27,.18) 28%,rgba(24,24,27,.12) 72%,rgba(24,24,27,.82) 100%),linear-gradient(0deg,rgba(24,24,27,.72) 0%,transparent 38%,rgba(24,24,27,.38) 100%),radial-gradient(ellipse at 50% 30%,rgba(139,26,74,.12) 0%,transparent 70%);pointer-events:none}
-.hero-brand{display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vw,48px);width:100%;max-width:1200px;position:relative;z-index:4}
+.hero-brand{display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vw,48px);width:100%;max-width:1200px;position:relative;z-index:4;transform:translate3d(var(--hero-text-shift-x),var(--hero-text-shift-y),0);will-change:transform}
 .hero-text{font-family:var(--serif);font-size:clamp(48px,10vw,120px);font-weight:600;color:var(--white);line-height:.95;letter-spacing:-.03em}
 .hero-text.left{text-align:right}
 .hero-text.right{text-align:left}
-.hero-img-wrap{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;z-index:1}
-.hero-img-wrap img{width:100%;height:100%;object-fit:cover;object-position:center 34%;filter:saturate(.88) contrast(1.05)}
+.hero-img-wrap{position:absolute;inset:-4%;width:108%;height:108%;overflow:hidden;z-index:1;transform:translate3d(var(--hero-shift-x),var(--hero-shift-y),0);will-change:transform}
+.hero-img-wrap img{width:100%;height:100%;object-fit:cover;object-position:center 34%;filter:saturate(.88) contrast(1.05);transform-origin:center 34%;animation:heroKenBurns 26s ease-in-out infinite alternate}
+@keyframes heroKenBurns{0%{transform:scale(1.04) translate3d(-.3%,0,0)}100%{transform:scale(1.12) translate3d(.3%,-.4%,0)}}
 .hero-img-wrap::after{content:'';position:absolute;inset:0;background:rgba(24,24,27,.08);pointer-events:none}
 .hero-sub{position:absolute;bottom:40px;left:0;right:0;display:flex;justify-content:space-between;padding:0 48px;align-items:flex-end;z-index:4}
 .hero-sub-left{max-width:400px}
-.hero-sub-left p{font-size:14px;color:rgba(255,255,255,.5);line-height:1.6;letter-spacing:-.01em}
+.hero-sub-left p{font-size:15px;color:rgba(255,255,255,.7);line-height:1.6;letter-spacing:-.01em}
 .hero-sub-left p strong{color:var(--gold);font-weight:500}
 .hero-sub-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
-.hero-sub-right span{font-size:12px;color:rgba(255,255,255,.35);letter-spacing:.08em;text-transform:uppercase}
+.hero-sub-right span{font-size:14px;color:rgba(255,255,255,.6);letter-spacing:.08em;text-transform:uppercase}
 .hero-sub-right .arrow{font-size:24px;color:rgba(255,255,255,.35);animation:bounce 2s infinite}
 @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 
@@ -80,7 +81,7 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 .status{display:flex;align-items:center;gap:8px;position:absolute;top:40px;right:48px;z-index:4}
 .status-dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse-dot 2s infinite}
 @keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.4}}
-.status span{font-size:12px;color:rgba(255,255,255,.45);letter-spacing:-.01em}
+.status span{font-size:14px;color:rgba(255,255,255,.7);letter-spacing:-.01em}
 
 /* ===== HERO ANIMATIONS ===== */
 .hero-text .letter{display:inline-block;opacity:0;transform:translateY(50px) rotateX(-40deg);animation:letterReveal .9s cubic-bezier(.16,1,.3,1) forwards}
@@ -111,9 +112,9 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 
 /* ========== SECTIONS ========== */
 .section{padding:clamp(60px,8vw,120px) clamp(20px,5vw,48px)}
-.section-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--mist)}
-.section-label{font-size:13px;color:var(--wine);font-weight:500;letter-spacing:-.01em}
-.section-label-right{font-size:13px;color:var(--zinc);letter-spacing:-.01em}
+.section-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--mist)}
+.section-label{font-size:15px;color:var(--wine);font-weight:500;letter-spacing:-.01em}
+.section-label-right{font-size:15px;color:var(--zinc);letter-spacing:-.01em}
 .section-title{font-family:var(--serif);font-size:clamp(32px,5vw,56px);font-weight:400;line-height:1.05;letter-spacing:-.025em;color:var(--carbon);max-width:800px;margin-bottom:32px}
 .section-title em{font-style:italic;color:var(--wine)}
 
@@ -126,9 +127,9 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 /* Values */
 .values{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--mist);margin-top:64px;border-radius:12px;overflow:hidden}
 .value-card{background:var(--white);padding:32px 24px}
-.value-num{font-size:13px;color:var(--wine);font-weight:500;margin-bottom:12px}
+.value-num{font-size:14px;color:var(--wine);font-weight:500;margin-bottom:12px}
 .value-title{font-size:15px;font-weight:600;color:var(--carbon);letter-spacing:-.02em;margin-bottom:8px;text-transform:uppercase}
-.value-desc{font-size:13px;color:var(--zinc);line-height:1.6}
+.value-desc{font-size:15px;color:var(--zinc);line-height:1.6}
 
 /* ========== STATS ========== */
 .stats{background:var(--carbon);padding:clamp(60px,8vw,100px) clamp(20px,5vw,48px)}
@@ -136,7 +137,7 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 .stat{background:var(--carbon);padding:40px 24px;text-align:center}
 .stat-num{font-family:var(--serif);font-size:clamp(36px,5vw,64px);font-weight:600;color:var(--white);line-height:1}
 .stat-num span{color:var(--wine-light);font-size:.6em}
-.stat-label{font-size:13px;color:rgba(255,255,255,.4);margin-top:8px;letter-spacing:-.01em}
+.stat-label{font-size:15px;color:rgba(255,255,255,.62);margin-top:8px;letter-spacing:-.01em}
 
 /* ========== COLLECTION / SHOWCASE ========== */
 .showcase{background:var(--carbon);padding:clamp(40px,6vw,80px) 0}
@@ -150,74 +151,91 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 .showcase-card:hover{transform:translateY(-4px)}
 .showcase-card img{width:100%;height:420px;object-fit:cover}
 .showcase-card-info{position:absolute;bottom:0;left:0;right:0;padding:20px;background:linear-gradient(transparent,rgba(0,0,0,.8))}
-.showcase-card-num{font-size:12px;color:var(--wine-light);font-weight:500}
-.showcase-card-name{font-size:15px;color:var(--white);font-weight:500;margin-top:4px;letter-spacing:-.01em}
-.showcase-card-tag{font-size:12px;color:rgba(255,255,255,.5);margin-top:2px}
+.showcase-card-num{font-size:14px;color:var(--wine-light);font-weight:500}
+.showcase-card-name{font-size:16px;color:var(--white);font-weight:500;margin-top:4px;letter-spacing:-.01em}
+.showcase-card-tag{font-size:14px;color:rgba(255,255,255,.7);margin-top:2px}
 .showcase-cta{flex:0 0 260px;scroll-snap-align:start;background:var(--wine);border-radius:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px;text-align:center;min-height:420px}
-.showcase-cta-text{font-size:14px;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.06em}
+.showcase-cta-text{font-size:15px;color:rgba(255,255,255,.8);text-transform:uppercase;letter-spacing:.06em}
 .showcase-cta-num{font-family:var(--serif);font-size:72px;font-weight:600;color:var(--white);line-height:1;margin:8px 0}
-.showcase-cta-label{font-size:14px;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.06em}
+.showcase-cta-label{font-size:15px;color:rgba(255,255,255,.8);text-transform:uppercase;letter-spacing:.06em}
 .showcase-cta-arrow{font-size:24px;color:var(--white);margin-top:16px}
+.showcase.is-pinned{height:calc(var(--showcase-pin-height, 100vh) + var(--showcase-distance, 0px));padding:0}
+.showcase.is-pinned .showcase-pin{position:sticky;top:0;display:flex;flex-direction:column;justify-content:center;height:100vh;height:100svh;min-height:560px;overflow:hidden;padding:clamp(24px,5vh,56px) 0}
+.showcase.is-pinned .showcase-viewport{width:100%;overflow:hidden;padding-bottom:40px}
+.showcase.is-pinned .showcase-scroll{width:max-content;overflow:visible;padding:0 clamp(20px,5vw,48px);scroll-snap-type:none;will-change:transform}
+.showcase.is-pinned .showcase-card img{height:clamp(260px,52svh,420px)}
+.showcase.is-pinned .showcase-cta{min-height:clamp(260px,52svh,420px)}
+@media(max-height:600px){
+  .showcase.is-pinned .showcase-pin{min-height:0;padding:16px 0}
+  .showcase.is-pinned .showcase-title{font-size:clamp(24px,5vh,36px);margin:16px 0}
+  .showcase.is-pinned .showcase-card img,.showcase.is-pinned .showcase-cta{height:clamp(200px,44vh,280px);min-height:clamp(200px,44vh,280px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .showcase.is-pinned{height:auto!important}
+  .showcase.is-pinned .showcase-pin{position:static;height:auto;min-height:0;overflow:visible;padding:clamp(40px,6vw,80px) 0}
+  .showcase.is-pinned .showcase-viewport{overflow:visible}
+  .showcase.is-pinned .showcase-scroll{width:auto;overflow-x:auto;padding:0 clamp(20px,5vw,48px) 40px;scroll-snap-type:x mandatory;transform:none!important;will-change:auto}
+}
 
 /* ========== CATALOG ========== */
 .catalog{background:var(--white)}
 .catalog-filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px}
-.filter-pill{padding:10px 22px;border-radius:9999px;font-size:13px;font-weight:500;border:1px solid var(--mist);color:var(--zinc);background:var(--white);cursor:pointer;transition:all .3s;letter-spacing:-.01em}
+.filter-pill{padding:10px 22px;border-radius:9999px;font-size:14px;font-weight:500;border:1px solid var(--mist);color:var(--zinc);background:var(--white);cursor:pointer;transition:all .3s;letter-spacing:-.01em}
 .filter-pill:hover,.filter-pill.active{background:var(--carbon);color:var(--white);border-color:var(--carbon)}
 .catalog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
 .product-card{position:relative;border-radius:16px;overflow:hidden;background:var(--fog);cursor:pointer;transition:transform .3s,box-shadow .3s}
 .product-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.08)}
 .product-card img{width:100%;height:380px;object-fit:cover;transition:transform .4s}
 .product-card:hover img{transform:scale(1.03)}
-.product-badge{position:absolute;top:16px;left:16px;background:var(--wine);color:var(--white);font-size:11px;font-weight:600;padding:6px 14px;border-radius:9999px;letter-spacing:.03em;text-transform:uppercase}
+.product-badge{position:absolute;top:16px;left:16px;background:var(--wine);color:var(--white);font-size:14px;font-weight:600;padding:6px 14px;border-radius:9999px;letter-spacing:.03em;text-transform:uppercase}
 .product-badge.new{background:var(--carbon)}
 .product-info{padding:20px}
 .product-name{font-size:15px;font-weight:500;color:var(--carbon);letter-spacing:-.02em}
 .product-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px}
-.product-category{font-size:12px;color:var(--zinc)}
-.product-price{font-size:14px;font-weight:600;color:var(--carbon);white-space:nowrap}
+.product-category{font-size:14px;color:var(--zinc)}
+.product-price{font-size:15px;font-weight:600;color:var(--carbon);white-space:nowrap}
 .product-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.product-wa,.product-add{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:10px 12px;border-radius:9999px;font-size:13px;font-weight:600;transition:transform .2s,box-shadow .2s}
+.product-wa,.product-add{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:10px 12px;border-radius:9999px;font-size:14px;font-weight:600;transition:transform .2s,box-shadow .2s}
 .product-wa{background:var(--green);color:var(--white)}
 .product-wa:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(37,211,102,.24)}
 .product-wa svg,.product-add svg{width:17px;height:17px;fill:currentColor;flex-shrink:0}
 .product-add{background:var(--carbon);color:var(--white)}
 .product-add:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,.2)}
-.cart-toast{position:fixed;top:82px;right:24px;z-index:1101;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 32px);padding:11px 16px;border:1px solid rgba(201,169,110,.4);border-radius:12px;background:rgba(24,24,27,.96);box-shadow:0 8px 24px rgba(0,0,0,.16);color:var(--white);font-size:13px;font-weight:500;opacity:0;transform:translateY(-8px);visibility:hidden;pointer-events:none;transition:opacity .22s ease,transform .22s ease,visibility .22s ease}
+.cart-toast{position:fixed;top:82px;right:24px;z-index:1101;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 32px);padding:11px 16px;border:1px solid rgba(201,169,110,.4);border-radius:12px;background:rgba(24,24,27,.96);box-shadow:0 8px 24px rgba(0,0,0,.16);color:var(--white);font-size:14px;font-weight:500;opacity:0;transform:translateY(-8px);visibility:hidden;pointer-events:none;transition:opacity .22s ease,transform .22s ease,visibility .22s ease}
 .cart-toast::before{content:'✓';color:var(--gold);font-weight:700}
 .cart-toast.show{opacity:1;transform:translateY(0);visibility:visible}
 .cart-summary{margin:0 0 24px;padding:18px 20px;border:1px solid var(--mist);border-radius:14px;background:var(--surface)}
 .cart-summary[hidden]{display:none}
 .cart-summary-header{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .cart-summary-title{font-size:14px;font-weight:600;color:var(--carbon)}
-.cart-clear{font-size:12px;font-weight:500;color:var(--zinc);text-decoration:underline;text-underline-offset:3px}
+.cart-clear{font-size:14px;font-weight:500;color:var(--zinc);text-decoration:underline;text-underline-offset:3px}
 .cart-summary-list{display:grid;gap:8px;margin-top:12px;list-style:none}
-.cart-summary-list li{display:flex;justify-content:space-between;gap:16px;font-size:13px;color:var(--zinc)}
+.cart-summary-list li{display:flex;justify-content:space-between;gap:16px;font-size:14px;color:var(--zinc)}
 .cart-drawer-backdrop{position:fixed;inset:0;z-index:1200;background:rgba(24,24,27,.56);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
 .cart-drawer-backdrop.open{opacity:1;visibility:visible}
 .cart-drawer{position:fixed;top:0;right:0;z-index:1201;display:flex;flex-direction:column;width:min(440px,100vw);height:100vh;height:100dvh;background:var(--white);box-shadow:-16px 0 48px rgba(0,0,0,.18);transform:translateX(100%);visibility:hidden;transition:transform .28s ease,visibility .28s ease}
 .cart-drawer.open{transform:translateX(0);visibility:visible}
 .cart-drawer[aria-hidden="true"]{pointer-events:none}
 .cart-drawer-header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px;border-bottom:1px solid var(--mist)}
-.cart-drawer-kicker{display:block;margin-bottom:4px;color:var(--wine);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.cart-drawer-kicker{display:block;margin-bottom:4px;color:var(--wine);font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
 .cart-drawer-header h2{margin:0;color:var(--carbon);font-family:var(--serif);font-size:26px;font-weight:500}
 .cart-drawer-close{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--fog);color:var(--carbon);font-size:26px;line-height:1}
 .cart-drawer-body{flex:1;overflow-y:auto;padding:8px 24px}
 .cart-drawer-items{display:grid}
 .cart-drawer-item{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--mist)}
 .cart-drawer-item-name{color:var(--carbon);font-size:14px;font-weight:600}
-.cart-drawer-item-detail{margin-top:5px;color:var(--zinc);font-size:12px}
-.cart-drawer-item-subtotal{align-self:center;color:var(--carbon);font-size:13px;font-weight:600;white-space:nowrap}
+.cart-drawer-item-detail{margin-top:5px;color:var(--zinc);font-size:14px}
+.cart-drawer-item-subtotal{align-self:center;color:var(--carbon);font-size:14px;font-weight:600;white-space:nowrap}
 .cart-drawer-empty{padding:24px 0;color:var(--zinc);font-size:14px;text-align:center}
 .cart-drawer-empty[hidden],.cart-drawer-footer[hidden]{display:none}
 .cart-drawer-footer{padding:20px 24px 24px;border-top:1px solid var(--mist);background:var(--white)}
 .cart-drawer-total{display:flex;justify-content:space-between;gap:16px;margin-bottom:16px;color:var(--carbon);font-size:14px;font-weight:600}
-.cart-drawer-clear{display:block;margin:0 auto 14px;color:var(--zinc);font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.cart-drawer-clear{display:block;margin:0 auto 14px;color:var(--zinc);font-size:14px;text-decoration:underline;text-underline-offset:3px}
 .cart-order-whatsapp{display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:12px 16px;border-radius:9999px;background:var(--green);color:var(--white);font-size:14px;font-weight:600;text-align:center;transition:background .2s,transform .2s}
 .cart-order-whatsapp:hover{background:#1eb85a;transform:translateY(-1px)}
 .cart-order-whatsapp svg{width:19px;height:19px;fill:currentColor;flex-shrink:0}
 .cart-order-whatsapp[hidden]{display:none}
-.cart-drawer-note{margin:10px 0 0;color:var(--zinc);font-size:11px;text-align:center}
+.cart-drawer-note{margin:10px 0 0;color:var(--zinc);font-size:14px;text-align:center}
 body.cart-drawer-open{overflow:hidden}
 
 /* WhatsApp flotante */
@@ -233,16 +251,16 @@ body.cart-drawer-open{overflow:hidden}
 .service-icon{width:48px;height:48px;border-radius:12px;background:var(--wine-soft);display:flex;align-items:center;justify-content:center;margin-bottom:20px}
 .service-icon svg{width:24px;height:24px;stroke:var(--wine);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .service-title{font-size:16px;font-weight:600;color:var(--carbon);margin-bottom:8px;letter-spacing:-.02em}
-.service-desc{font-size:13px;color:var(--zinc);line-height:1.6}
+.service-desc{font-size:15px;color:var(--zinc);line-height:1.6}
 
 /* ========== LOCATION ========== */
 .location{background:var(--white)}
 .location-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:48px}
 .location-info h3{font-family:var(--serif);font-size:28px;font-weight:400;letter-spacing:-.02em;margin-bottom:16px}
-.location-info p{font-size:14px;color:var(--zinc);line-height:1.7;margin-bottom:24px}
+.location-info p{font-size:16px;color:var(--zinc);line-height:1.7;margin-bottom:24px}
 .location-detail{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .location-detail svg{width:18px;height:18px;stroke:var(--wine);fill:none;stroke-width:1.5;flex-shrink:0}
-.location-detail span{font-size:14px;color:var(--carbon)}
+.location-detail span{font-size:16px;color:var(--carbon)}
 .location-map{position:relative;width:100%;height:400px;background:var(--fog);border-radius:16px;overflow:hidden}
 .map-visual{width:100%;height:100%;position:relative;background:#EDE8E0}
 .map-grid{position:absolute;inset:0;opacity:.15}
@@ -255,7 +273,7 @@ body.cart-drawer-open{overflow:hidden}
 .map-pin-stem{width:2px;height:16px;background:var(--wine);margin:0 auto;border-radius:0 0 2px 2px}
 .map-pin-shadow{width:20px;height:6px;background:rgba(0,0,0,.12);border-radius:50%;margin:-2px auto 0;filter:blur(2px)}
 @keyframes pin-pulse{0%,100%{box-shadow:0 4px 16px rgba(139,26,74,.3)}50%{box-shadow:0 4px 24px rgba(139,26,74,.5)}}
-.map-label{position:absolute;bottom:16px;left:16px;background:var(--white);padding:10px 16px;border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,.08);font-size:12px;color:var(--carbon);font-weight:500;display:flex;align-items:center;gap:8px}
+.map-label{position:absolute;bottom:16px;left:16px;background:var(--white);padding:10px 16px;border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,.08);font-size:14px;color:var(--carbon);font-weight:500;display:flex;align-items:center;gap:8px}
 .map-label span.dot{width:6px;height:6px;border-radius:50%;background:var(--wine)}
 
 /* ========== CTA ========== */
@@ -272,8 +290,8 @@ body.cart-drawer-open{overflow:hidden}
 .footer-brand{padding:clamp(40px,6vw,80px) clamp(20px,5vw,48px);text-align:center}
 .footer-logo{font-family:var(--serif);font-size:clamp(48px,12vw,140px);font-weight:600;color:var(--wine);letter-spacing:-.03em;line-height:.9;opacity:.4}
 .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,5vw,48px);border-top:1px solid rgba(255,255,255,.06)}
-.footer-bottom p{font-size:12px;color:rgba(255,255,255,.3)}
-.footer-bottom a{font-size:12px;color:rgba(255,255,255,.3);transition:color .3s}
+.footer-bottom p{font-size:14px;color:rgba(255,255,255,.7)}
+.footer-bottom a{font-size:14px;color:rgba(255,255,255,.7);transition:color .3s}
 .footer-bottom a:hover{color:var(--white)}
 .footer-links{display:flex;gap:24px}
 .footer-links a[href*="wa.me"]{display:flex;align-items:center;gap:6px}
@@ -324,6 +342,10 @@ body.cart-drawer-open{overflow:hidden}
   .stats-grid{grid-template-columns:1fr}
   .wa-float{right:16px;bottom:16px;width:52px;height:52px}
   .cart-toast{top:72px;right:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-img-wrap,.hero-brand{will-change:auto;transform:none}
+  .hero-img-wrap img{animation:none;transform:none}
 }
 </style>
 </head>
@@ -387,7 +409,7 @@ body.cart-drawer-open{overflow:hidden}
   <div class="hero-glow"></div>
   <div class="hero-shimmer"></div>
   <div class="hero-img-wrap">
-    <img src="https://images.pexels.com/photos/30075298/pexels-photo-30075298.jpeg?auto=compress&cs=tinysrgb&w=1600&h=1000&fit=crop" alt="Vestido de gala Danna Online" id="heroImg">
+    <img src="images/vestidos/hero-coleccion-vino.webp" alt="Colección de vestidos vino y negro de Danna Online" id="heroImg">
   </div>
   <div class="hero-brand">
     <div class="hero-text left" id="heroLeft">DANNA</div>
@@ -415,7 +437,7 @@ body.cart-drawer-open{overflow:hidden}
 <!-- ABOUT -->
 <section class="section about" id="nosotros">
   <div class="section-header reveal">
-    <span class="section-label">(01) Nosotros</span>
+    <span class="section-label">Nosotros</span>
     <span class="section-label-right">Danna Online RD</span>
   </div>
   <div class="section-title reveal">Moda femenina que transforma <em>momentos</em> en recuerdos inolvidables.</div>
@@ -455,7 +477,7 @@ body.cart-drawer-open{overflow:hidden}
 <section class="stats">
   <div class="stats-grid">
     <div class="stat reveal">
-      <div class="stat-num" data-target="5145">0</div>
+      <div class="stat-num" data-target="5259">0</div>
       <div class="stat-label">Seguidoras en Instagram</div>
     </div>
     <div class="stat reveal">
@@ -475,82 +497,86 @@ body.cart-drawer-open{overflow:hidden}
 
 <!-- SHOWCASE -->
 <section class="showcase" id="coleccion">
-  <div class="section-header reveal">
-    <span class="section-label">(02) Colección Destacada</span>
-    <span class="section-label-right">Temporada actual</span>
-  </div>
-  <h2 class="showcase-title reveal">Piezas seleccionadas para <em>brillar.</em></h2>
-  <div class="showcase-scroll">
+  <div class="showcase-pin">
+    <div class="section-header reveal">
+      <span class="section-label">Colección Destacada</span>
+      <span class="section-label-right">Temporada actual</span>
+    </div>
+    <h2 class="showcase-title reveal">Piezas seleccionadas para <em>brillar.</em></h2>
+    <div class="showcase-viewport">
+      <div class="showcase-scroll">
     <div class="showcase-card" onclick="openLightbox(this)">
-      <img src="https://images.pexels.com/photos/34160661/pexels-photo-34160661.jpeg?auto=compress&cs=tinysrgb&w=300&h=420&fit=crop" alt="Vestido de Gala Vino">
+      <img src="images/vestidos/vestido-rosa-roja.webp" alt="Vestido Rojo con Rosa" loading="lazy">
       <div class="showcase-card-info">
         <div class="showcase-card-num">01</div>
-        <div class="showcase-card-name">Vestido de Gala Vino</div>
-        <div class="showcase-card-tag">Gala · Un hombro · Corte sirena</div>
+        <div class="showcase-card-name">Vestido Rojo con Rosa</div>
+        <div class="showcase-card-tag">Fiesta · Rosa en el escote · Talla M/L</div>
       </div>
     </div>
     <div class="showcase-card" onclick="openLightbox(this)">
-      <img src="https://images.pexels.com/photos/18848391/pexels-photo-18848391.jpeg?auto=compress&cs=tinysrgb&w=300&h=420&fit=crop" alt="Vestido Cocktail Fuchsia">
+      <img src="images/vestidos/vestido-vino-satinado-volantes.webp" alt="Vestido Vino Satinado" loading="lazy">
       <div class="showcase-card-info">
         <div class="showcase-card-num">02</div>
-        <div class="showcase-card-name">Vestido Cocktail Fuchsia</div>
-        <div class="showcase-card-tag">Cocktail · Escote V · Plisado</div>
+        <div class="showcase-card-name">Vestido Vino Satinado</div>
+        <div class="showcase-card-tag">Fiesta · Espalda cruzada · Talla XL/XXL</div>
       </div>
     </div>
     <div class="showcase-card" onclick="openLightbox(this)">
-      <img src="https://images.pexels.com/photos/30075298/pexels-photo-30075298.jpeg?auto=compress&cs=tinysrgb&w=300&h=420&fit=crop" alt="Vestido Champagne Elegante">
+      <img src="images/vestidos/vestido-rosa-floral-abertura.webp" alt="Vestido Rosa Floral" loading="lazy">
       <div class="showcase-card-info">
         <div class="showcase-card-num">03</div>
-        <div class="showcase-card-name">Vestido Champagne Elegante</div>
-        <div class="showcase-card-tag">Elegante · Manga larga · Nudo lateral</div>
+        <div class="showcase-card-name">Vestido Rosa Floral</div>
+        <div class="showcase-card-tag">Largo · Abertura lateral · Talla L/XL/XXL</div>
       </div>
     </div>
     <div class="showcase-card" onclick="openLightbox(this)">
-      <img src="https://images.pexels.com/photos/28627813/pexels-photo-28627813.jpeg?auto=compress&cs=tinysrgb&w=300&h=420&fit=crop" alt="Vestido Negro Clásico">
+      <img src="images/vestidos/vestido-marfil-encaje.webp" alt="Vestido Marfil con Encaje" loading="lazy">
       <div class="showcase-card-info">
         <div class="showcase-card-num">04</div>
-        <div class="showcase-card-name">Vestido Negro Clásico</div>
-        <div class="showcase-card-tag">Clásico · Strapless · Corte A</div>
+        <div class="showcase-card-name">Vestido Marfil con Encaje</div>
+        <div class="showcase-card-tag">Elegante · Mangas de encaje · Talla L/XL</div>
       </div>
     </div>
     <div class="showcase-card" onclick="openLightbox(this)">
-      <img src="https://images.pexels.com/photos/39310982/pexels-photo-39310982.jpeg?auto=compress&cs=tinysrgb&w=300&h=420&fit=crop" alt="Vestido Dorado Sol">
+      <img src="images/vestidos/vestido-amarillo-plisado-flores.webp" alt="Vestido Amarillo Plisado" loading="lazy">
       <div class="showcase-card-info">
         <div class="showcase-card-num">05</div>
-        <div class="showcase-card-name">Vestido Dorado Sol</div>
-        <div class="showcase-card-tag">Casual elegante · Volantes · Fluido</div>
+        <div class="showcase-card-name">Vestido Amarillo Plisado</div>
+        <div class="showcase-card-tag">Cocktail · Flores en el hombro · Talla M/L</div>
       </div>
     </div>
     <div class="showcase-card" onclick="openLightbox(this)">
-      <img src="https://images.pexels.com/photos/39655102/pexels-photo-39655102.jpeg?auto=compress&cs=tinysrgb&w=300&h=420&fit=crop" alt="Vestido Blanco Nupcial">
+      <img src="images/vestidos/vestido-champagne-satinado.webp" alt="Vestido Champagne Satinado" loading="lazy">
       <div class="showcase-card-info" style="background:linear-gradient(transparent,rgba(139,26,74,.7))">
         <div class="showcase-card-num">06</div>
-        <div class="showcase-card-name">Vestido Blanco Nupcial</div>
-        <div class="showcase-card-tag">Nupcial · Tul · Bordado floral</div>
+        <div class="showcase-card-name">Vestido Champagne Satinado</div>
+        <div class="showcase-card-tag">Elegante · Un hombro · Talla M/L/XL</div>
       </div>
     </div>
-    <a href="https://www.instagram.com/danna_onlinerd/" target="_blank" class="showcase-cta">
-      <div class="showcase-cta-text">Ver las</div>
-      <div class="showcase-cta-num">1K+</div>
-      <div class="showcase-cta-label">Piezas en Instagram</div>
-      <div class="showcase-cta-arrow">→</div>
-    </a>
+        <a href="https://www.instagram.com/danna_onlinerd/" target="_blank" class="showcase-cta">
+          <div class="showcase-cta-text">Ver las</div>
+          <div class="showcase-cta-num">1K+</div>
+          <div class="showcase-cta-label">Piezas en Instagram</div>
+          <div class="showcase-cta-arrow">→</div>
+        </a>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- CATALOG -->
 <section class="section catalog" id="catalogo">
   <div class="section-header reveal">
-    <span class="section-label">(03) Catálogo</span>
+    <span class="section-label">Catálogo</span>
     <span class="section-label-right">Consulta disponibilidad por WhatsApp</span>
   </div>
   <div class="section-title reveal">Vestidos y moda para cada <em>ocasión.</em></div>
   <div class="catalog-filters reveal">
     <button class="filter-pill active" onclick="filterProducts('all',this)">Todos</button>
-    <button class="filter-pill" onclick="filterProducts('gala',this)">Gala</button>
+    <button class="filter-pill" onclick="filterProducts('gala',this)">Fiesta</button>
     <button class="filter-pill" onclick="filterProducts('cocktail',this)">Cocktail</button>
     <button class="filter-pill" onclick="filterProducts('casual',this)">Casual</button>
-    <button class="filter-pill" onclick="filterProducts('nupcial',this)">Nupcial</button>
+    <button class="filter-pill" onclick="filterProducts('nupcial',this)">Blanco y nude</button>
   </div>
   <div class="cart-summary" id="cartSummary" aria-live="polite" hidden>
     <div class="cart-summary-header">
@@ -566,7 +592,7 @@ body.cart-drawer-open{overflow:hidden}
 <!-- SERVICES -->
 <section class="section services" id="servicios">
   <div class="section-header reveal">
-    <span class="section-label">(04) Servicios</span>
+    <span class="section-label">Servicios</span>
     <span class="section-label-right">Tu experiencia completa</span>
   </div>
   <div class="section-title reveal">Todo lo que necesitas para tu <em>momento</em> especial.</div>
@@ -619,7 +645,7 @@ body.cart-drawer-open{overflow:hidden}
 <!-- LOCATION -->
 <section class="section location" id="contacto">
   <div class="section-header reveal">
-    <span class="section-label">(05) Ubicación</span>
+    <span class="section-label">Ubicación</span>
     <span class="section-label-right">Visítanos</span>
   </div>
   <div class="section-title reveal">Encuéntranos en <em>Santo Domingo.</em></div>
@@ -639,8 +665,8 @@ body.cart-drawer-open{overflow:hidden}
         <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
         <span>@danna_onlinerd</span>
       </div>
-      <a href="https://wa.me/18495396981" target="_blank" class="cta-btn" style="margin-top:24px;font-size:14px;padding:12px 28px">
-        <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+      <a href="https://wa.me/18495396981" target="_blank" class="cta-btn" style="margin-top:24px;font-size:16px;padding:12px 28px">
+        <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
         Escríbenos
       </a>
     </div>
@@ -706,11 +732,6 @@ body.cart-drawer-open{overflow:hidden}
 </a>
 
 <script>
-// Pexels image helper
-function pxImg(id, w, h) {
-  return 'https://images.pexels.com/photos/' + id + '/pexels-photo-' + id + '.jpeg?auto=compress&cs=tinysrgb&w=' + w + '&h=' + h + '&fit=crop';
-}
-
 function formatProductPrice(price) {
   return 'RD$ ' + new Intl.NumberFormat('es-DO').format(price);
 }
@@ -738,20 +759,24 @@ function getProductWhatsAppLink(p) {
   return 'https://wa.me/' + DANNA_WHATSAPP + '?text=' + encodeURIComponent(message);
 }
 
-// Products data with real Pexels images
+// Products: real pieces from @danna_onlinerd (prices and sizes from Instagram captions)
 const products = [
-  {name:'Vestido Sirena Vino',category:'gala',tag:'Gala · Corte sirena',price:6500,badge:'Destacado',img:pxImg(34160661,400,500)},
-  {name:'Vestido Cocktail Rojo',category:'cocktail',tag:'Cocktail · Escote corazón',price:4200,badge:'Nuevo',img:pxImg(6234216,400,500)},
-  {name:'Vestido Largo Champagne',category:'gala',tag:'Gala · Manga larga',price:5800,badge:'',img:pxImg(30075298,400,500)},
-  {name:'Vestido Fuchsia Plisado',category:'cocktail',tag:'Cocktail · Plisado',price:3900,badge:'Popular',img:pxImg(18848391,400,500)},
-  {name:'Vestido Negro Elegante',category:'gala',tag:'Gala · Strapless',price:5200,badge:'Clásico',img:pxImg(28627813,400,500)},
-  {name:'Vestido Blush Rosa',category:'casual',tag:'Casual elegante · Nudo',price:3000,badge:'',img:pxImg(32292470,400,500)},
-  {name:'Vestido Blanco Nupcial',category:'nupcial',tag:'Nupcial · Tul bordado',price:8500,badge:'Nuevo',img:pxImg(39655102,400,500)},
-  {name:'Vestido Dorado Sol',category:'casual',tag:'Casual · Volantes',price:2800,badge:'',img:pxImg(39310982,400,500)},
-  {name:'Vestido Largo Vino Tinto',category:'gala',tag:'Gala · Espalda descubierta',price:7200,badge:'Destacado',img:pxImg(15752094,400,500)},
-  {name:'Vestido Blanco Elegante',category:'nupcial',tag:'Nupcial · Corte imperio',price:7800,badge:'',img:pxImg(19784650,400,500)},
-  {name:'Vestido Coral Cocktail',category:'cocktail',tag:'Cocktail · Asimétrico',price:4500,badge:'Nuevo',img:pxImg(29059853,400,500)},
-  {name:'Vestido Rosa Palo',category:'casual',tag:'Casual · Midi',price:3200,badge:'',img:pxImg(30081663,400,500)}
+  {name:'Vestido Rojo de Un Hombro',category:'gala',tag:'Fiesta · Talla M/L/XL',price:2600,badge:'Nuevo',img:'images/vestidos/vestido-rojo-un-hombro.webp'},
+  {name:'Vestido Vino Asimétrico',category:'gala',tag:'Fiesta · Volante · Talla M/L/XL',price:2500,badge:'',img:'images/vestidos/vestido-vino-asimetrico.webp'},
+  {name:'Vestido Rosa Plisado Halter',category:'gala',tag:'Fiesta · Talla M/L/XL/XXL',price:2990,badge:'Nuevo',img:'images/vestidos/vestido-rosa-plisado-halter.webp'},
+  {name:'Vestido Malva Texturizado',category:'gala',tag:'Fiesta · Nudo frontal · Talla L/XL',price:2650,badge:'',img:'images/vestidos/vestido-malva-texturizado.webp'},
+  {name:'Vestido Lila Strapless',category:'cocktail',tag:'Cocktail · Talla M/L',price:1990,badge:'',img:'images/vestidos/vestido-lila-strapless.webp'},
+  {name:'Conjunto Lila de Un Hombro',category:'cocktail',tag:'Cocktail · Pantalón · Talla L/XXL',price:2400,badge:'Nuevo',img:'images/vestidos/conjunto-lila-un-hombro.webp'},
+  {name:'Vestido Marfil Strapless Corto',category:'cocktail',tag:'Cocktail · Talla M',price:2500,badge:'',img:'images/vestidos/vestido-marfil-strapless-corto.webp'},
+  {name:'Vestido Camisero Satinado',category:'cocktail',tag:'Cocktail · Talla S/M/L',price:2500,badge:'',img:'images/vestidos/vestido-camisero-satinado.webp'},
+  {name:'Vestido Menta Floral',category:'casual',tag:'Casual elegante · Talla L/XL',price:2650,badge:'',img:'images/vestidos/vestido-menta-floral.webp'},
+  {name:'Vestido Largo Floral Turquesa',category:'casual',tag:'Casual · Manga larga · Talla XL/XXL',price:2500,badge:'',img:'images/vestidos/vestido-largo-floral-turquesa.webp'},
+  {name:'Vestido Corto Animal Print',category:'casual',tag:'Casual · Talla XS/S',price:1650,badge:'',img:'images/vestidos/vestido-corto-animal-print.webp'},
+  {name:'Vestido Largo Crema',category:'casual',tag:'Casual · Manga larga · Talla L',price:1650,badge:'',img:'images/vestidos/vestido-largo-crema.webp'},
+  {name:'Vestido Marfil con Nudo',category:'nupcial',tag:'Blanco · Manga larga · Talla L/XL',price:2500,badge:'',img:'images/vestidos/vestido-marfil-nudo-manga-larga.webp'},
+  {name:'Conjunto Marfil Falda Plisada',category:'nupcial',tag:'Blanco · Dos piezas · Talla L/XL',price:2500,badge:'',img:'images/vestidos/conjunto-marfil-falda-plisada.webp'},
+  {name:'Vestido Corto Texturizado',category:'nupcial',tag:'Blanco · Talla M',price:1500,badge:'',img:'images/vestidos/vestido-corto-texturizado-blanco.webp'},
+  {name:'Vestido Nude Fruncido',category:'nupcial',tag:'Nude · Abertura · Talla L/XXL',price:2500,badge:'',img:'images/vestidos/vestido-nude-fruncido.webp'}
 ];
 
 const cart = [];
@@ -975,6 +1000,60 @@ var observer = new IntersectionObserver(function(entries){
 
 document.querySelectorAll('.reveal').forEach(function(el){ observer.observe(el); });
 
+// Pinned horizontal showcase
+function initShowcaseScroll(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var section = document.getElementById('coleccion');
+  var pin = section.querySelector('.showcase-pin');
+  var viewport = section.querySelector('.showcase-viewport');
+  var track = section.querySelector('.showcase-scroll');
+  var distance = 0;
+  var framePending = false;
+
+  function updatePosition(){
+    framePending = false;
+    var sectionTop = section.getBoundingClientRect().top + window.scrollY;
+    var progress = distance ? Math.max(0, Math.min((window.scrollY - sectionTop) / distance, 1)) : 0;
+    track.style.transform = 'translate3d(' + (-distance * progress) + 'px,0,0)';
+  }
+
+  function schedulePositionUpdate(){
+    if(document.visibilityState === 'hidden'){
+      updatePosition();
+      return;
+    }
+    if(framePending) return;
+    framePending = true;
+    window.requestAnimationFrame(updatePosition);
+  }
+
+  function measureShowcase(){
+    section.classList.add('is-pinned');
+    distance = Math.max(0, track.scrollWidth - viewport.clientWidth);
+    section.style.setProperty('--showcase-distance', distance + 'px');
+    section.style.setProperty('--showcase-pin-height', pin.offsetHeight + 'px');
+    updatePosition();
+  }
+
+  measureShowcase();
+  window.addEventListener('scroll', schedulePositionUpdate, {passive:true});
+  if(window.ResizeObserver){
+    var showcaseResizeObserver = new ResizeObserver(measureShowcase);
+    showcaseResizeObserver.observe(pin);
+    showcaseResizeObserver.observe(viewport);
+    showcaseResizeObserver.observe(track);
+  }
+  window.addEventListener('resize', measureShowcase);
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState === 'visible'){
+      measureShowcase();
+    } else {
+      schedulePositionUpdate();
+    }
+  });
+}
+
 // Nav scroll behavior
 var lastScroll = 0;
 window.addEventListener('scroll', function(){
@@ -1021,11 +1100,64 @@ function createParticles(){
   }
 }
 
+function initHeroParallax(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var hero = document.querySelector('.hero');
+  var targetX = 0;
+  var targetY = 0;
+  var currentX = 0;
+  var currentY = 0;
+  var frameId = 0;
+
+  function animateParallax(){
+    frameId = 0;
+    currentX += (targetX - currentX) * .14;
+    currentY += (targetY - currentY) * .14;
+    hero.style.setProperty('--hero-shift-x', currentX.toFixed(2) + 'px');
+    hero.style.setProperty('--hero-shift-y', currentY.toFixed(2) + 'px');
+    hero.style.setProperty('--hero-text-shift-x', (currentX * -.35).toFixed(2) + 'px');
+    hero.style.setProperty('--hero-text-shift-y', (currentY * -.35).toFixed(2) + 'px');
+
+    if(Math.abs(targetX - currentX) > .1 || Math.abs(targetY - currentY) > .1){
+      frameId = window.requestAnimationFrame(animateParallax);
+    } else {
+      currentX = targetX;
+      currentY = targetY;
+    }
+  }
+
+  function scheduleParallax(){
+    if(!frameId) frameId = window.requestAnimationFrame(animateParallax);
+  }
+
+  function updateParallax(event){
+    var bounds = hero.getBoundingClientRect();
+    var x = Math.max(-.5, Math.min((event.clientX - bounds.left) / bounds.width - .5, .5));
+    var y = Math.max(-.5, Math.min((event.clientY - bounds.top) / bounds.height - .5, .5));
+    targetX = -x * 14;
+    targetY = -y * 10;
+    scheduleParallax();
+  }
+
+  function resetParallax(){
+    targetX = 0;
+    targetY = 0;
+    scheduleParallax();
+  }
+
+  hero.addEventListener('pointermove', updateParallax, {passive:true});
+  hero.addEventListener('pointerleave', resetParallax);
+  hero.addEventListener('pointercancel', resetParallax);
+}
+
 // Initialize
 animateHeroText();
 createParticles();
 renderProducts('all');
 applyWhatsAppIcons();
+initShowcaseScroll();
+initHeroParallax();
 </script>
 
 </body>
